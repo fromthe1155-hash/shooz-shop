@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SHOOZ.COMALAYSIA</title>
 <style>
+.card .price{display:none}
+body.admin .card .price{display:inline}
+.card .row button.p{margin-left:auto}
 :root{--bg:#f3efe8;--card:#fffdf9;--ink:#000;--mute:#7a6f66;--acc:#f54927;--line:#ddd5c9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--card:#27231f;--ink:#fff;--mute:#a89d92;--acc:#f54927;--line:#3a342e}}
 *{box-sizing:border-box}
@@ -377,8 +380,8 @@ body.admin .capedit{display:flex}
 
   function renderCart(){
     var tot=0;
-    $("cartList").innerHTML=cart.length?cart.map(function(p,i){tot+=Number(p.price);return '<li><span>'+esc(p.name)+'<small>Size '+esc(p.size)+(p.color?' · '+esc(p.color):'')+'</small></span><span>'+money(p.price)+' <button data-rm="'+i+'" aria-label="Remove">✕</button></span></li>'}).join(""):"<li class='note'>Your cart is empty.</li>";
-    $("total").textContent="Total: "+money(tot);$("cart").textContent="Cart ("+cart.length+")";return tot;
+    $("cartList").innerHTML=cart.length?cart.map(function(p,i){tot+=Number(p.price);return '<li><span>'+esc(p.name)+'<small>Size '+esc(p.size)+(p.color?' · '+esc(p.color):'')+'</small></span><span><button data-rm="'+i+'" aria-label="Remove">✕</button></span></li>'}).join(""):"<li class='note'>Your cart is empty.</li>";
+    $("total").textContent="";$("cart").textContent="Cart ("+cart.length+")";return tot;
   }
   $("cart").onclick=function(){renderCart();$("fb").style.display="none";$("cartDlg").showModal()};
   $("cartList").onclick=function(e){var i=e.target.dataset.rm;if(i!==undefined){cart.splice(+i,1);renderCart()}};
@@ -387,8 +390,8 @@ body.admin .capedit{display:flex}
   $("fbCopy").onclick=function(){var t=$("fbText");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}try{document.execCommand("copy")}catch(e){}this.textContent="Copied ✓"};
   $("order").onclick=function(){
     if(!cart.length){alert("Add at least one product first.");return}
-    var num=getNum(),tot=0,lines=cart.map((p,i)=>{tot+=Number(p.price);return (i+1)+". "+p.name+" - size "+p.size+(p.color?", "+p.color:"")+" - "+money(p.price)});
-    var msg="Hello! I would like to order:\n"+lines.join("\n")+"\nTotal: "+money(tot);
+    var num=getNum(),lines=cart.map((p,i)=>(i+1)+". "+p.name+" - size "+p.size+(p.color?", "+p.color:""));
+    var msg="Hello! I would like to order:\n"+lines.join("\n");
     $("fbText").value=msg;$("fbNum").textContent=num;$("fbApp").href="whatsapp://send?phone="+num+"&text="+encodeURIComponent(msg);$("fb").style.display="block";$("fbCopy").textContent="Copy message";
     window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank");
   };
