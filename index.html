@@ -213,7 +213,7 @@ body.admin .capedit{display:flex}
     try{localStorage.setItem("slipper-shop-wa",v)}catch(e){}
     return v;
   }
-  function loadCaps(){try{var x=localStorage.getItem("slipper-shop-caps");if(x)return JSON.parse(x)}catch(e){}return [{id:1,pos:"top",title:"shooz.comalaysia",text:""}]}
+  function loadCaps(){try{var x=localStorage.getItem("slipper-shop-caps");if(x)return JSON.parse(x)}catch(e){}return [{id:1,pos:"top",title:"",text:""}]}
   var caps=loadCaps(),capEditId=null;
   function saveCaps(){try{localStorage.setItem("slipper-shop-caps",JSON.stringify(caps))}catch(e){alert("Could not save captions in this browser.")}}
   function applyH(h){if(!h)return;$("hTitle").textContent=h.t;$("hSub").textContent=h.s;document.title=h.t}
@@ -420,7 +420,7 @@ body.admin .capedit{display:flex}
   $("hdrBtn").onclick=function(){if(!admin)return;$("hdT").value=$("hTitle").textContent;$("hdS").value=$("hSub").textContent;$("hdrDlg").showModal()};
   $("hdCancel").onclick=()=>$("hdrDlg").close();
   $("hdSave").onclick=function(){
-    if(!admin)return;var h={t:$("hdT").value.trim()||"SHOOZ.COMALAYSIA",s:$("hdS").value.trim()};
+    if(!admin)return;var h={t:$("hdT").value.trim()||"",s:$("hdS").value.trim()};
     try{localStorage.setItem("slipper-shop-header",JSON.stringify(h))}catch(e){}
     applyH(h);$("hdrDlg").close();
   };
