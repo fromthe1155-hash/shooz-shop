@@ -1,1 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHOOZ.COMALAYSIA</title>
+<style>
+:root{--bg:#f3efe8;--card:#fffdf9;--ink:#000;--mute:#7a6f66;--acc:#f54927;--line:#ddd5c9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--card:#27231f;--ink:#fff;--mute:#a89d92;--acc:#f54927;--line:#3a342e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{padding:44px 20px 20px;max-width:960px;margin:auto}
+h1{font:700 clamp(2.4rem,9vw,4.2rem)/1 Georgia,"Times New Roman",serif;margin:0 0 12px;letter-spacing:-.02em}
+header p{color:var(--mute);margin:0;max-width:42ch}
+main{max-width:960px;margin:auto;padding:0 20px 110px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px;gap:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.wa{background:#25d366;color:#f54927;border-color:#25d366;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:10px}
+.tabs button{white-space:nowrap;border-radius:99px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tabs .tabs:first-child button{font-weight:800;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card.mv{cursor:grab;outline:2px dashed var(--acc);outline-offset:-2px}
+.card.drag{opacity:.35}
+.img{aspect-ratio:1;background:var(--line) center/cover;display:grid;place-items:center;font-size:64px}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{margin:0;font:700 1.15rem Georgia,serif}
+.body p{margin:0;color:var(--mute);font-size:.92rem}
+.tag{font-size:.82rem;color:var(--acc);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:5px 10px;font-size:.85rem;border-radius:99px;display:flex;align-items:center;gap:6px}
+.chip.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid var(--mute)}
+select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.price{font-weight:800;font-size:1.1rem}
+.edit{display:none;gap:6px}
+body.admin .edit{display:flex}
+.edit button{flex:1;padding:7px;font-size:.9rem}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(440px,92vw);padding:20px;max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+label{display:block;font-size:.9rem;color:var(--mute);margin-top:12px}
+input,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+label select{margin-top:4px}
+.btns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+#cart{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
+#cartList{margin:0;padding:0;list-style:none}
+#cartList li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+#cartList small{color:var(--mute);display:block}
+.note{color:var(--mute);font-size:.85rem}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sw{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid var(--line)}
+.sw.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--acc)}
+.cap{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:18px}
+.cap h2{font:700 1.5rem/1.2 Georgia,serif;margin:0 0 10px}
+.cap p{margin:10px 0}
+.cap ul{margin:8px 0;padding-left:20px}
+.cap a.wa{display:inline-block;text-decoration:none;border-radius:10px;padding:10px 16px;background:#25d366;color:#07351a;font-weight:700;margin:6px 0}
+.capedit{display:none;gap:6px;margin-top:14px;flex-wrap:wrap}
+body.admin .capedit{display:flex}
+.capedit button{padding:6px 12px;font-size:.9rem}
+.status{margin:8px 0;color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hTitle">SHOOZ.COMALASIA</h1>
+  <p id="hSub">Slippers for kids, women and men. Pick a size and color, then order on WhatsApp.</p>
+</header>
+<main>
+  <div id="capTop"></div>
+  <div id="tabs"></div>
+  <div class="bar">
+    <span class="note" id="hint">Loading products…</span>
+    <div>
+      <button id="addBtn" class="p" style="display:none">Add product</button>
+      <button id="capBtn" style="display:none">Add caption</button>
+      <button id="hdrBtn" style="display:none">Edit header</button>
+      <button id="numBtn" style="display:none">WhatsApp number</button>
+      <button id="reorderBtn" style="display:none">Change product order</button>
+      <button id="adminBtn">Owner login</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div id="capBottom" style="margin-top:24px"></div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div style="text-align:center;margin-top:30px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button id="addBtn2" class="p" style="display:none">Add product</button>
+    <button id="capBtn2" style="display:none">Add caption</button>
+    <button id="hdrBtn2" style="display:none">Edit header</button>
+    <button id="numBtn2" style="display:none">WhatsApp number</button>
+    <button id="reorderBtn2" style="display:none">Change product order</button>
+    <button id="adminBtn2">Owner login</button>
+  </div>
+</main>
+<button id="cart" class="p">Cart (0)</button>
 
+<dialog id="loginDlg">
+  <h2 style="margin:0;font-family:Georgia,serif">Owner login</h2>
+  <p class="note">Sign in with your Supabase account.</p>
+  <label>Email<input id="loginEmail" type="email" autocomplete="username"></label>
+  <label>Password<input id="loginPassword" type="password" autocomplete="current-password"></label>
+  <p class="note" id="loginError"></p>
+  <div class="btns"><button id="loginCancel">Cancel</button><button id="loginSubmit" class="p">Sign in</button></div>
+</dialog>
+
+<dialog id="hdrDlg">
+  <h2 style="margin:0;font-family:Georgia,serif">Edit header</h2>
+  <label>Shop name<input id="hdT"></label>
+  <label>Description under the name<textarea id="hdS" rows="3"></textarea></label>
+  <div class="btns"><button id="hdCancel">Cancel</button><button id="hdSave" class="p">Save</button></div>
+</dialog>
+
+<dialog id="capDlg">
+  <h2 id="capDTitle" style="margin:0;font-family:Georgia,serif">Caption</h2>
+  <label>Heading (optional)<input id="capTitle"></label>
+  <label>Text<textarea id="capText" rows="9"></textarea></label>
+  <p class="note" style="margin:6px 0 0">Start a line with - for a bullet. Leave a blank line between paragraphs. Use **bold** for bold text. Type [whatsapp] on its own line to show the WhatsApp button.</p>
+  <label>Where should it appear?<select id="capPos"><option value="top">Top of the page (above the products)</option><option value="bottom">Bottom of the page (below the products)</option></select></label>
+  <div class="btns"><button id="capCancel">Cancel</button><button id="capSave" class="p">Save caption</button></div>
+</dialog>
+
+<dialog id="prodDlg">
+  <h2 id="dTitle" style="margin:0;font-family:Georgia,serif">Product</h2>
+  <label>Name<input id="fName"></label>
+  <label>Category and sizes<select id="fCat"></select></label>
+  <label>Colors (tap as many as you want)</label>
+  <div class="pal" id="pal"></div>
+  <div class="pal"><button type="button" id="allCol">Select all</button><button type="button" id="noCol">Clear</button></div>
+  <div class="pal" style="align-items:center"><input id="cHex" type="color" value="#ff0000" style="width:46px;height:40px;padding:2px;margin:0" aria-label="Pick any color"><input id="cName" placeholder="Custom color name" style="flex:1;min-width:120px;margin:0"><button type="button" id="cAdd">Add color</button></div>
+  <div class="pal" style="align-items:center"><input id="cText" placeholder="Text option (no color)" style="flex:1;min-width:120px;margin:0"><button type="button" id="tAdd">Add text</button></div>
+  <div class="chips" id="picked" style="margin-top:10px"></div>
+  <label>Price (RM)<input id="fPrice" type="number" min="0" step="0.01"></label>
+  <label>Description<textarea id="fDesc" rows="2"></textarea></label>
+  <label>Photo (optional)<input id="fImg" type="file" accept="image/*"></label>
+  <p class="note" id="photoNote"></p>
+  <div class="btns"><button id="cancel">Cancel</button><button id="save" class="p">Save product</button></div>
+</dialog>
+
+<dialog id="cartDlg">
+  <h2 style="margin:0;font-family:Georgia,serif">Your cart</h2>
+  <ul id="cartList"></ul>
+  <p class="price" id="total"></p>
+  <div id="fb" style="display:none"><p class="note">If WhatsApp does not open, copy this message and send it to +<span id="fbNum"></span>.</p><textarea id="fbText" rows="5" readonly></textarea><div class="btns" style="margin-top:8px"><button id="fbCopy">Copy message</button><a id="fbApp" href="#" style="display:inline-block;text-decoration:none;border-radius:10px;padding:9px 14px;background:#25d366;color:#07351a;font-weight:700">Open WhatsApp app</a></div></div>
+  <div class="btns"><button id="clear">Clear cart</button><button id="closeCart">Close</button><button id="order" class="wa">Order on WhatsApp</button></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  "use strict";
+
+  const SUPABASE_URL = "https://vfymycnbfaopvzxtykio.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_fjKiNtLHlORoInMQuJmmlg_3Qbjunx0";
+  const OWNER_ID = "735430d4-09c9-47d0-ba7d-2037982b5792";
+  const BUCKET = "product-images";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  var KIDS={b:"Bunyi / Beep Beep",l:"Light",r:"Reguler"};
+  var SIZES={
+    b:[[16,21],[15,20],[20,25]],
+    l:[[18,23],[15,20],[21,26],[24,29],[26,31],[30,35]],
+    r:[[16,23],[21,26],[24,29],[26,31],[30,35]]
+  };
+  // k1–k3 are the old kids categories, kept so existing products don't break
+  var CATS={
+    k1:{label:"Kids 18–23",min:18,max:23,v:"old"},
+    k2:{label:"Kids 24–29",min:24,max:29,v:"old"},
+    k3:{label:"Kids 30–35",min:30,max:35,v:"old"}
+  };
+  Object.keys(SIZES).forEach(function(v){
+    SIZES[v].forEach(function(s){
+      CATS[v+s[0]]={label:"Kids "+KIDS[v]+" "+s[0]+"–"+s[1],min:s[0],max:s[1],v:v};
+    });
+  });
+  CATS.w={label:"Women 36–41",min:36,max:41};
+  CATS.w2={label:"Women 40–45",min:40,max:45};
+  CATS.m={label:"Men 40–45",min:40,max:45};
+  CATS.s={label:"Men 45–50",min:45,max:50};
+  var PAL=[["Black","#000000"],["White","#ffffff"],["Grey","#808080"],["Light Grey","#c8c8c8"],["Charcoal","#36454f"],["Silver","#c0c0c0"],["Cream","#fffdd0"],["Beige","#d9c3a0"],["Tan","#c19a6b"],["Brown","#7b4a2d"],["Dark Brown","#4a2c1a"],["Khaki","#b5a642"],["Red","#d62828"],["Maroon","#800000"],["Burgundy","#6d1a36"],["Orange","#f77f00"],["Peach","#ffcba4"],["Coral","#ff6f61"],["Yellow","#ffd60a"],["Mustard","#d9a21b"],["Gold","#d4af37"],["Lime","#a4de02"],["Green","#2e8b57"],["Olive","#6b8e23"],["Mint","#98ffcc"],["Teal","#008080"],["Turquoise","#30d5c8"],["Sky Blue","#87ceeb"],["Blue","#1d4ed8"],["Navy","#14213d"],["Purple","#7b2cbf"],["Lavender","#c3a6e8"],["Pink","#ff8fab"],["Hot Pink","#ff1493"],["Rose","#e5989b"],["Magenta","#c2185b"]];
+
+  var products=[],cart=[],editId=null,currentImageUrl="",admin=false,filter="all",formColors=[],reorder=false,dragEl=null;
+  var $=function(id){return document.getElementById(id)};
+  var DEFAULT_NUM="601163692328";
+  function say(message){$("status").textContent=message||""}
+  function esc(t){var d=document.createElement("div");d.textContent=String(t==null?"":t);return d.innerHTML}
+  function money(n){return "RM"+Number(n||0).toFixed(2)}
+  function nc(c){return typeof c==="string"?{n:c,h:(PAL.find(x=>x[0]===c)||[c,"#999999"])[1]}:c}
+  function dot(h){return h?'<span class="dot" style="background:'+esc(h)+'"></span>':''}
+  function setAdmin(on){
+    admin=!!on && window.__ownerVerified===true;
+    if(!admin)reorder=false;
+    document.body.classList.toggle("admin",admin);
+    ["addBtn","numBtn","capBtn","hdrBtn","reorderBtn","addBtn2","numBtn2","capBtn2","hdrBtn2","reorderBtn2"].forEach(id=>$(id).style.display=admin?"inline-block":"none");
+    ["adminBtn","adminBtn2"].forEach(id=>$(id).textContent=admin?"Sign out":"Owner login");
+    render();
+  }
+
+  // WhatsApp number and page captions/header remain in this browser's local storage.
+  // Product records and product images are stored centrally in Supabase.
+  function getNum(){try{return localStorage.getItem("slipper-shop-wa")||DEFAULT_NUM}catch(e){return DEFAULT_NUM}}
+  function setNum(){
+    var v=prompt("Enter your WhatsApp number with country code, digits only (example: 60123456789)",getNum());
+    if(v===null)return false;v=v.replace(/\D/g,"");
+    if(!v){alert("Please enter a valid number.");return false}
+    try{localStorage.setItem("slipper-shop-wa",v)}catch(e){}
+    return v;
+  }
+  function loadCaps(){try{var x=localStorage.getItem("slipper-shop-caps");if(x)return JSON.parse(x)}catch(e){}return [{id:1,pos:"top",title:"shooz.comalaysia",text:""}]}
+  var caps=loadCaps(),capEditId=null;
+  function saveCaps(){try{localStorage.setItem("slipper-shop-caps",JSON.stringify(caps))}catch(e){alert("Could not save captions in this browser.")}}
+  function applyH(h){if(!h)return;$("hTitle").textContent=h.t;$("hSub").textContent=h.s;document.title=h.t}
+  try{var hs=localStorage.getItem("slipper-shop-header");if(hs)applyH(JSON.parse(hs))}catch(e){}
+
+  function renderPal(){
+    $("pal").innerHTML=PAL.map(function(c,i){var on=formColors.some(x=>x.n===c[0]);return '<button type="button" class="sw'+(on?' on':'')+'" data-i="'+i+'" title="'+c[0]+'" aria-label="'+c[0]+'" aria-pressed="'+on+'" style="background:'+c[1]+'"></button>'}).join("");
+    $("picked").innerHTML=formColors.length?formColors.map(function(c,i){return '<span class="chip">'+dot(c.h)+esc(c.n)+' <button type="button" data-x="'+i+'" aria-label="Remove '+esc(c.n)+'" style="padding:0 4px;border:0;background:none;color:inherit">✕</button></span>'}).join(""):'<span class="note">No colors chosen yet.</span>';
+  }
+  $("pal").onclick=function(e){var t=e.target.closest("button");if(!t)return;var c=PAL[+t.dataset.i],k=formColors.findIndex(x=>x.n===c[0]);if(k>=0)formColors.splice(k,1);else formColors.push({n:c[0],h:c[1]});renderPal()};
+  $("picked").onclick=function(e){var x=e.target.dataset.x;if(x!==undefined){formColors.splice(+x,1);renderPal()}};
+  $("allCol").onclick=function(){formColors=PAL.map(c=>({n:c[0],h:c[1]}));renderPal()};
+  $("noCol").onclick=function(){formColors=[];renderPal()};
+  $("cAdd").onclick=function(){var h=$("cHex").value,n=$("cName").value.trim()||h;if(!formColors.some(x=>x.n===n))formColors.push({n:n,h:h});$("cName").value="";renderPal()};
+  $("tAdd").onclick=function(){var n=$("cText").value.trim();if(!n)return;if(!formColors.some(x=>x.n===n))formColors.push({n:n,h:""});$("cText").value="";renderPal()};
+  $("fCat").innerHTML=Object.keys(CATS).map(k=>'<option value="'+k+'">'+CATS[k].label+(CATS[k].v==="old"?" (old, please change)":"")+'</option>').join("");
+
+  function tabBtn(f,text,on){return '<button data-f="'+f+'" class="'+(on?"on":"")+'">'+text+'</button>'}
+  function tabRow(h){return '<div class="tabs">'+h+'</div>'}
+  function renderTabs(){
+    var cur=CATS[filter];
+    var v=KIDS[filter]?filter:(cur&&KIDS[cur.v]?cur.v:"");
+    var kids=filter==="kids"||v!=="";
+    var h=tabRow(tabBtn("all","All",filter==="all")+tabBtn("kids","Kids",kids)+
+      ["w","w2","m","s"].map(k=>tabBtn(k,CATS[k].label,filter===k)).join(""));
+    if(kids)h+=tabRow(Object.keys(KIDS).map(k=>tabBtn(k,KIDS[k],v===k)).join(""));
+    if(v)h+=tabRow(SIZES[v].map(s=>tabBtn(v+s[0],"Size "+s[0]+"–"+s[1],filter===v+s[0])).join(""));
+    $("tabs").className="";
+    $("tabs").innerHTML=h;
+  }
+  $("tabs").onclick=function(e){var b=e.target.closest("button");if(b){filter=b.dataset.f;render()}};
+  function render(){
+    renderTabs();renderCaps();
+    var list=products.filter(function(p){
+      var c=CATS[p.cat]||CATS.w;
+      return filter==="all"||p.cat===filter||(filter==="kids"&&c.v)||c.v===filter;
+    });
+    $("grid").innerHTML=list.length?list.map(function(p){
+      var c=CATS[p.cat]||CATS.w,sizes="";
+      for(var s=c.min;s<=c.max;s++)sizes+='<option>'+s+'</option>';
+      var colors=(p.colors||[]).map(nc).map(function(c,i){return '<button class="chip'+(i===0?" sel":"")+'" data-color="'+esc(c.n)+'">'+dot(c.h)+esc(c.n)+'</button>'}).join("");
+      var im=p.img?'style="background-image:url(&quot;'+esc(p.img)+'&quot;)"':'';
+      return '<div class="card'+(reorder?' mv':'')+'" data-id="'+esc(p.id)+'"'+(reorder?' draggable="true"':'')+'><div class="img" '+im+'>'+(p.img?'':(p.emoji||"🥿"))+'</div><div class="body"><span class="tag">'+esc(c.label)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc||"")+'</p>'+(colors?'<div class="chips">'+colors+'</div>':'')+'<select aria-label="Size">'+sizes+'</select><div class="row"><span class="price">'+money(p.price)+'</span><button class="p" data-buy="1">Add to cart</button></div><div class="edit"><button data-edit="1">Edit</button><button data-del="1">Delete</button></div></div></div>';
+    }).join(""):'<p class="note">'+(products.length?"No products in this category yet.":"No products have been added yet.")+'</p>';
+    $("cart").textContent="Cart ("+cart.length+")";
+    ["reorderBtn","reorderBtn2"].forEach(id=>$(id).textContent=reorder?"Done ordering":"Change product order");
+    $("hint").textContent=admin?(reorder?"Drag a product to move it, then press Done ordering.":"Owner mode: add, edit or delete products."):"";
+  }
+  function renderCaps(){
+    [["top","capTop"],["bottom","capBottom"]].forEach(function(g){
+      $(g[1]).innerHTML=caps.filter(c=>c.pos===g[0]).map(function(c){
+        return '<div class="cap" data-id="'+c.id+'">'+(c.title?'<h2>'+esc(c.title)+'</h2>':'')+fmt(c.text)+'<div class="capedit"><button data-act="edit">Edit</button><button data-act="up">Move up</button><button data-act="down">Move down</button><button data-act="del">Delete</button></div></div>';
+      }).join("");
+    });
+  }
+  function inl(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")}
+  function fmt(t){
+    var out="",ul=false,para=[];
+    function flush(){if(para.length){out+="<p>"+para.join("<br>")+"</p>";para=[]}}
+    function closeUl(){if(ul){out+="</ul>";ul=false}}
+    String(t||"").split("\n").forEach(function(l){
+      var q=l.trim();if(!q){flush();closeUl();return}
+      if(q==="[whatsapp]"){flush();closeUl();var n=getNum();out+='<a class="wa" href="https://wa.me/'+n+'" target="_blank" rel="noopener">WhatsApp kami: wa.me/+'+n+'</a>';return}
+      if(q.indexOf("- ")===0){flush();if(!ul){out+="<ul>";ul=true}out+="<li>"+inl(q.slice(2))+"</li>";return}
+      closeUl();para.push(inl(q));
+    });flush();closeUl();return out;
+  }
+  function mapRow(r){
+    return {
+      id:r.id,
+      name:r.name,
+      cat:r.category||"w",
+      colors:Array.isArray(r.colors)?r.colors:[],
+      price:Number(r.price||0),
+      desc:r.description||"",
+      img:r.image_url||"",
+      emoji:"🥿",
+      pos:r.sort_order==null?null:Number(r.sort_order)
+    };
+  }
+  async function loadProducts(){
+    say("Loading products from the shop database…");
+    var result=await db.from("products").select("id,name,category,colors,price,description,image_url,sort_order").order("sort_order",{ascending:true,nullsFirst:false}).order("id",{ascending:true});
+    if(result.error){console.error(result.error);say("Could not load products: "+result.error.message);return}
+    products=(result.data||[]).map(mapRow);render();say("");
+  }
+  async function uploadImage(file){
+    if(!file)return currentImageUrl;
+    if(!file.type.startsWith("image/"))throw new Error("Please choose an image file.");
+    if(file.size>8*1024*1024)throw new Error("Please choose an image smaller than 8 MB.");
+    var ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+    var path="products/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+    var up=await db.storage.from(BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+    if(up.error)throw up.error;
+    return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  }
+  function openForm(id){
+    editId=id;var p=id?products.find(x=>String(x.id)===String(id)):{name:"",price:"",desc:"",cat:"w",colors:[],img:""};
+    currentImageUrl=p.img||"";$("dTitle").textContent=id?"Edit product":"Add product";
+    $("fName").value=p.name||"";$("fPrice").value=p.price??"";$("fDesc").value=p.desc||"";
+    $("fCat").value=p.cat||"w";formColors=(p.colors||[]).map(nc);renderPal();$("fImg").value="";
+    $("photoNote").textContent=currentImageUrl?"A current photo is saved. Choose a new photo only if you want to replace it.":"";
+    $("prodDlg").showModal();
+  }
+  $("grid").onclick=function(e){
+    var t=e.target.closest("button");if(!t)return;var card=t.closest(".card");if(!card)return;
+    var id=card.dataset.id,p=products.find(x=>String(x.id)===String(id));if(!p)return;
+    if(t.dataset.color){card.querySelectorAll('[data-color]').forEach(c=>c.classList.remove("sel"));t.classList.add("sel")}
+    else if(t.dataset.buy){var sel=card.querySelector(".chip.sel");cart.push({name:p.name,price:p.price,size:card.querySelector("select").value,color:sel?sel.dataset.color:""});$("cart").textContent="Cart ("+cart.length+")";t.textContent="Added ✓";setTimeout(()=>{t.textContent="Add to cart"},900)}
+    else if(t.dataset.edit){if(admin)openForm(id)}
+    else if(t.dataset.del&&admin){if(confirm("Delete this product?"))deleteProduct(p)}
+  };
+  async function deleteProduct(p){
+    say("Deleting product…");
+    var res=await db.from("products").delete().eq("id",p.id);
+    if(res.error){alert("Could not delete product: "+res.error.message);say("");return}
+    products=products.filter(x=>String(x.id)!==String(p.id));render();say("Product deleted.");
+    // The old image is left in Storage intentionally, so no product record is accidentally affected.
+  }
+  $("save").onclick=async function(){
+    if(!admin)return;
+    var name=$("fName").value.trim();if(!name){$("fName").focus();return}
+    var btn=$("save");btn.disabled=true;btn.textContent="Saving…";
+    try{
+      var imageUrl=await uploadImage($("fImg").files[0]);
+      var row={name:name,category:$("fCat").value,colors:formColors.slice(),price:parseFloat($("fPrice").value)||0,description:$("fDesc").value.trim(),image_url:imageUrl||null};
+      if(!editId){var mins=products.map(p=>p.pos).filter(x=>x!=null);row.sort_order=(mins.length?Math.min.apply(null,mins):1)-1}
+      var result;
+      if(editId)result=await db.from("products").update(row).eq("id",editId).select().single();
+      else result=await db.from("products").insert(row).select().single();
+      if(result.error)throw result.error;
+      if(editId){var ix=products.findIndex(x=>String(x.id)===String(editId));if(ix>=0)products[ix]=mapRow(result.data)}
+      else products.unshift(mapRow(result.data));
+      render();$("prodDlg").close();say("Product saved successfully.");
+    }catch(err){console.error(err);alert("Could not save product: "+(err.message||"Unknown error"))}
+    finally{btn.disabled=false;btn.textContent="Save product"}
+  };
+  $("cancel").onclick=()=>$("prodDlg").close();
+  $("addBtn").onclick=()=>openForm(null);
+  $("numBtn").onclick=setNum;
+
+  async function login(){
+    $("loginError").textContent="";$("loginSubmit").disabled=true;
+    var email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+    try{
+      var result=await db.auth.signInWithPassword({email:email,password:password});
+      if(result.error)throw result.error;
+      if(!result.data.user||result.data.user.id!==OWNER_ID){
+        await db.auth.signOut();throw new Error("This account is not the shop owner account.");
+      }
+      window.__ownerVerified=true;setAdmin(true);$("loginPassword").value="";$("loginDlg").close();say("Owner signed in.");
+    }catch(err){$("loginError").textContent=err.message||"Sign-in failed."}
+    finally{$("loginSubmit").disabled=false}
+  }
+  async function adminToggle(){
+    if(admin){await db.auth.signOut();window.__ownerVerified=false;setAdmin(false);say("Signed out.");}
+    else{$("loginError").textContent="";$("loginDlg").showModal()}
+  }
+  $("adminBtn").onclick=adminToggle;$("adminBtn2").onclick=adminToggle;
+  ["addBtn","capBtn","hdrBtn","numBtn","reorderBtn"].forEach(id=>{$(id+"2").onclick=()=>$(id).click()});
+  $("loginSubmit").onclick=login;
+  $("loginPassword").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+  $("loginCancel").onclick=()=>$("loginDlg").close();
+
+  function renderCart(){
+    var tot=0;
+    $("cartList").innerHTML=cart.length?cart.map(function(p,i){tot+=Number(p.price);return '<li><span>'+esc(p.name)+'<small>Size '+esc(p.size)+(p.color?' · '+esc(p.color):'')+'</small></span><span>'+money(p.price)+' <button data-rm="'+i+'" aria-label="Remove">✕</button></span></li>'}).join(""):"<li class='note'>Your cart is empty.</li>";
+    $("total").textContent="Total: "+money(tot);$("cart").textContent="Cart ("+cart.length+")";return tot;
+  }
+  $("cart").onclick=function(){renderCart();$("fb").style.display="none";$("cartDlg").showModal()};
+  $("cartList").onclick=function(e){var i=e.target.dataset.rm;if(i!==undefined){cart.splice(+i,1);renderCart()}};
+  $("clear").onclick=function(){cart=[];renderCart()};
+  $("closeCart").onclick=()=>$("cartDlg").close();
+  $("fbCopy").onclick=function(){var t=$("fbText");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}try{document.execCommand("copy")}catch(e){}this.textContent="Copied ✓"};
+  $("order").onclick=function(){
+    if(!cart.length){alert("Add at least one product first.");return}
+    var num=getNum(),tot=0,lines=cart.map((p,i)=>{tot+=Number(p.price);return (i+1)+". "+p.name+" - size "+p.size+(p.color?", "+p.color:"")+" - "+money(p.price)});
+    var msg="Hello! I would like to order:\n"+lines.join("\n")+"\nTotal: "+money(tot);
+    $("fbText").value=msg;$("fbNum").textContent=num;$("fbApp").href="whatsapp://send?phone="+num+"&text="+encodeURIComponent(msg);$("fb").style.display="block";$("fbCopy").textContent="Copy message";
+    window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank");
+  };
+
+  $("capTop").onclick=capClick;$("capBottom").onclick=capClick;
+  function capClick(e){
+    var t=e.target.closest("button[data-act]");if(!t||!admin)return;
+    var id=+t.closest(".cap").dataset.id,i=caps.findIndex(c=>c.id===id),c=caps[i],a=t.dataset.act,j;
+    if(a==="edit")openCap(id);
+    else if(a==="del"){if(confirm("Delete this caption?")){caps.splice(i,1);saveCaps();renderCaps()}}
+    else if(a==="up"){for(j=i-1;j>=0;j--)if(caps[j].pos===c.pos){caps[i]=caps[j];caps[j]=c;break}saveCaps();renderCaps()}
+    else if(a==="down"){for(j=i+1;j<caps.length;j++)if(caps[j].pos===c.pos){caps[i]=caps[j];caps[j]=c;break}saveCaps();renderCaps()}
+  }
+  function openCap(id){
+    capEditId=id;var c=id?caps.find(x=>x.id===id):{title:"",text:"",pos:"top"};
+    $("capDTitle").textContent=id?"Edit caption":"Add caption";$("capTitle").value=c.title;$("capText").value=c.text;$("capPos").value=c.pos;$("capDlg").showModal();
+  }
+  $("capBtn").onclick=()=>{if(admin)openCap(null)};
+  $("capCancel").onclick=()=>$("capDlg").close();
+  $("capSave").onclick=function(){
+    if(!admin)return;var d={title:$("capTitle").value.trim(),text:$("capText").value.trim(),pos:$("capPos").value};
+    if(!d.title&&!d.text){$("capText").focus();return}
+    if(capEditId)Object.assign(caps.find(c=>c.id===capEditId),d);else caps.push(Object.assign({id:Date.now()},d));
+    saveCaps();renderCaps();$("capDlg").close();
+  };
+  $("hdrBtn").onclick=function(){if(!admin)return;$("hdT").value=$("hTitle").textContent;$("hdS").value=$("hSub").textContent;$("hdrDlg").showModal()};
+  $("hdCancel").onclick=()=>$("hdrDlg").close();
+  $("hdSave").onclick=function(){
+    if(!admin)return;var h={t:$("hdT").value.trim()||"SHOOZ.COMALAYSIA",s:$("hdS").value.trim()};
+    try{localStorage.setItem("slipper-shop-header",JSON.stringify(h))}catch(e){}
+    applyH(h);$("hdrDlg").close();
+  };
+
+  $("reorderBtn").onclick=function(){if(admin){reorder=!reorder;render()}};
+  $("grid").addEventListener("dragstart",function(e){
+    var c=e.target.closest&&e.target.closest(".card.mv");
+    if(!c||!admin||!reorder)return;
+    dragEl=c;e.dataTransfer.effectAllowed="move";
+    try{e.dataTransfer.setData("text/plain",c.dataset.id)}catch(x){}
+    setTimeout(function(){c.classList.add("drag")},0);
+  });
+  $("grid").addEventListener("dragover",function(e){
+    if(!dragEl)return;e.preventDefault();
+    var over=e.target.closest(".card");if(!over||over===dragEl)return;
+    var kids=Array.prototype.slice.call($("grid").children);
+    if(kids.indexOf(dragEl)<kids.indexOf(over))over.after(dragEl);else over.before(dragEl);
+  });
+  $("grid").addEventListener("drop",function(e){if(dragEl)e.preventDefault()});
+  $("grid").addEventListener("dragend",function(){
+    if(!dragEl)return;dragEl.classList.remove("drag");dragEl=null;saveOrder();
+  });
+  async function saveOrder(){
+    var ids=Array.prototype.map.call($("grid").querySelectorAll(".card"),c=>c.dataset.id);
+    var vis=ids.map(id=>products.find(p=>String(p.id)===id)).filter(Boolean);
+    var slots=[];products.forEach((p,i)=>{if(vis.indexOf(p)>=0)slots.push(i)});
+    slots.forEach((s,k)=>{products[s]=vis[k]});
+    var changed=[];
+    products.forEach((p,i)=>{if(p.pos!==i+1){p.pos=i+1;changed.push(p)}});
+    if(!changed.length)return;
+    say("Saving order…");
+    var res=await Promise.all(changed.map(p=>db.from("products").update({sort_order:p.pos}).eq("id",p.id)));
+    var bad=res.find(r=>r.error);
+    say(bad?"Could not save order: "+bad.error.message:"Order saved.");
+  }
+
+  db.auth.getSession().then(function(res){
+    var user=res.data&&res.data.session&&res.data.session.user;
+    if(user&&user.id===OWNER_ID){window.__ownerVerified=true;setAdmin(true)}
+    else{window.__ownerVerified=false;setAdmin(false)}
+  });
+  db.auth.onAuthStateChange(function(event,session){
+    var user=session&&session.user;
+    if(user&&user.id===OWNER_ID){window.__ownerVerified=true;setAdmin(true)}
+    else{window.__ownerVerified=false;setAdmin(false)}
+  });
+  db.channel("products-live").on("postgres_changes",{event:"*",schema:"public",table:"products"},function(){loadProducts()}).subscribe();
+  loadProducts();
+})();
+</script>
+</body>
+</html>
